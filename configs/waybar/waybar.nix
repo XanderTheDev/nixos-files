@@ -102,6 +102,14 @@ button:hover {
     padding-right: 14px;
     padding-left: 14px;
 }
+#custom-audio-brightness {
+    border-radius: 23px;
+    border: 2px solid #${config.stylix.base16Scheme.base0D};
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-right: 14px;
+    padding-left: 14px;
+}
 #battery {
     border-radius: 0px 23px 23px 0px;
     box-shadow: -2px 0 4px rgba(100, 100, 100, 0.3);
@@ -232,6 +240,11 @@ button:hover {
 }
 
 #clock {
+    background-color: #${config.stylix.base16Scheme.base00};
+    color: #${config.stylix.base16Scheme.base05};
+}
+
+#custom-audio-brightness {
     background-color: #${config.stylix.base16Scheme.base00};
     color: #${config.stylix.base16Scheme.base05};
 }

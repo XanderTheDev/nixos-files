@@ -25,6 +25,9 @@ in
     '';
   };
 
+  ### TEMPORARY:
+  nixpkgs.config.permittedInsecurePackages = [ "electron-40.10.5" ];
+
   xdg.portal.enable = true;
   xdg.portal.extraPortals = with pkgs; [
     xdg-desktop-portal-hyprland

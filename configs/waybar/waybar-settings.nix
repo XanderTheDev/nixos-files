@@ -6,9 +6,11 @@
     modules-left = ["hyprland/workspaces" "custom/space" "hyprland/window" "custom/space" "wlr/taskbar" "custom/space"];
     modules-center = [];
     modules-right = [
-	"pulseaudio"
-	"backlight"
-	"custom/space"
+	"custom/audio-brightness"
+        "custom/space"
+        #"pulseaudio"
+        #"backlight"
+        #"custom/space"
 	"clock"
 	"custom/space"
 	"cpu"
@@ -21,7 +23,13 @@
 	"custom/power_button"
 	"custom/space"
 	];
-    
+   
+    "custom/audio-brightness" = {
+          format = "󰕾 󰃠";
+          tooltip = false;
+          on-click = "audio-brightness-applet --vertical-anchor top --anchor right --margin-top 0 --margin-side 500 --animation slide --slide-direction top --animation-duration 25";
+    };
+
     #"group/laptop" = {
 #	orientation = "horizontal";
 #	modules = ["pulseaudio" "backlight"];
@@ -69,11 +77,11 @@
 	#""
 	];
     };
-    "backlight" = {
-        device = "acpi_video1";
-        format = "{percent}% {icon}";
-        format-icons = ["☼" "☼" "𖤓" "𖤓" "☀︎" "☀︎" "🔆" "☀️" "🌞"];
-    };
+    # "backlight" = {
+    #     device = "acpi_video1";
+    #     format = "{percent}% {icon}";
+    #     format-icons = ["☼" "☼" "𖤓" "𖤓" "☀︎" "☀︎" "🔆" "☀️" "🌞"];
+    # };
     "battery" = {
         states = {
             # good = 95;
@@ -94,16 +102,16 @@
         format-linked = "{ifname} (No IP) ";
         format-disconnected = "Disconnected ⚠";
     };
-    "pulseaudio" = {
-        # scroll-step = 1; # %, can be a float
-	format = "{volume}% {icon}";
-        format-bluetooth = "{volume}% {icon} {format_source}";
-        format-bluetooth-muted = " {icon} {format_source}";
-        format-icons = {
-            default = ["" "" ""];
-        };
-        on-click = "bash -c 'pgrep pavucontrol-qt >/dev/null && pkill pavucontrol-qt || pavucontrol-qt &'";
-    };
+	#    "pulseaudio" = {
+	#        # scroll-step = 1; # %, can be a float
+	# format = "{volume}% {icon}";
+	#        format-bluetooth = "{volume}% {icon} {format_source}";
+	#        format-bluetooth-muted = " {icon} {format_source}";
+	#        format-icons = {
+	#            default = ["" "" ""];
+	#        };
+	#        on-click = "bash -c 'pgrep pavucontrol-qt >/dev/null && pkill pavucontrol-qt || pavucontrol-qt &'";
+	#    };
 #    "custom/media" = {
 #        format = "{icon} {}";
 #        return-type = "json";

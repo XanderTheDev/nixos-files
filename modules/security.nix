@@ -1,6 +1,10 @@
 { config, pkgs, inputs, lib, ... }:
 
 {
+        services.udev.extraRules = ''
+          SUBSYSTEM=="usb", ATTRS{idVendor}=="2886", ATTRS{idProduct}=="001a", MODE="0666"
+        '';
+
         systemd.services.cups.serviceConfig = {
           ProtectSystem = "strict";
           ProtectHome = true;

@@ -41,6 +41,7 @@
   environment.systemPackages = with pkgs; [
     linux-firmware
     adwaita-icon-theme
+    cachix
     mesa
     alsa-utils
     android-tools
@@ -52,6 +53,7 @@
     calibre
     cava
     chafa
+    claude-code
     cmatrix
     distrobox
     duckdb
@@ -82,6 +84,7 @@
     hyprshot
     inetutils
     inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.hyprlock
+    inputs.audio-brightness-applet.packages.${pkgs.system}.default
     imagemagick
     jq
     killall
@@ -114,7 +117,8 @@
     rustup
     spotify
     swaynotificationcenter
-    thunderbird
+    inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.thunderbird
+    inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.fetch
     tor-browser
     transmission_4-gtk
     trashy

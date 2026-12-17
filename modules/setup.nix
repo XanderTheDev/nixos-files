@@ -12,18 +12,31 @@ let
 in {
   networking.networkmanager.enable = true;
 
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    libusb1
+    stdenv.cc.cc.lib
+  ];
+
   zramSwap = {
     enable = true;
     memoryPercent = 100;
   };
 
   nix.settings = {
+    accept-flake-config = true;
     substituters = [
       "https://cache.nixos.org"
       "https://nix-community.cachix.org"
+      "https://cache.lantian.pub/lantian"
     ];
     trusted-public-keys = [
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
+    trusted-users = [
+      "${username}"
+      "root"
     ];
     keep-outputs = false;
     keep-derivations = false;
@@ -159,9 +172,51 @@ in {
 
   services.pipewire = {
     enable = true;
-    pulse.enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
+    pulse.enable = true;
+
+    # Smaller quantum = less drift accumulates per buffer before AEC3 can
+    # correct for it. 256 @ 48kHz is a safe, low-latency default; drop to
+    # 128 only if your Pi/box can keep up without xruns.
+    extraConfig.pipewire."99-lowlatency" = {
+      "context.properties" = {
+        "default.clock.rate" = 48000;
+        "default.clock.quantum" = 256;
+        "default.clock.min-quantum" = 256;
+        "default.clock.max-quantum" = 256;
+      };
+    };
+
+    extraConfig.pipewire."99-echo-cancel" = {
+      "context.modules" = [
+        {
+          name = "libpipewire-module-echo-cancel";
+          args = {
+            "capture.props" = {
+              "node.name" = "reSpeaker_AEC_Capture";
+              "target.object" = "alsa_input.usb-Seeed_Studio_reSpeaker_XVF3800_4-Mic_Array_114993701262400685-00.analog-stereo";
+              "audio.rate" = 48000;
+              "audio.channels" = 1;
+              "audio.position" = [ "MONO" ];
+            };
+            "playback.props" = {
+              "node.name" = "USB_Speaker_AEC_Playback";
+              "target.object" = "alsa_output.usb-Jieli_Technology_UACDemoV1.0_4150353131373114-00.analog-stereo";
+              "audio.rate" = 48000;
+            };
+            "aec.args" = {
+              "webrtc.gain_control" = true;
+              "webrtc.extended_filter" = true;
+              "webrtc.noise_suppression" = true;
+              "webrtc.high_pass_filter" = true;
+              "webrtc.delay_agnostic" = true;
+              "webrtc.experimental_agc" = true;
+            };
+          };
+        }
+      ];
+    };
   };
 
   services.blueman.enable = true;
@@ -185,7 +240,7 @@ in {
   users.users.${username} = {
     isNormalUser = true;
     shell = pkgs.zsh;
-    extraGroups = [ "docker" "wheel" "networkmanager" "libvirtd" "wireshark" ];
+    extraGroups = [ "docker" "wheel" "networkmanager" "libvirtd" "wireshark" "dialout" ];
     packages = with pkgs; [];
   };
 

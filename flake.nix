@@ -33,6 +33,9 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    audio-brightness-applet = {
+      url = "github:XanderTheDev/audio-brightness-applet";
+    };
   };
 
   outputs = inputs@{ nixpkgs, home-manager, stylix, nvf, ... }:

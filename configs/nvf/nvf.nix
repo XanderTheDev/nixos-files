@@ -66,6 +66,13 @@ in {
                                         cmd = [ "marksman" "server" ];
                                         root_markers = [ ".git" ];
                                 };
+                                # Assembly LSP (NASM/GAS)
+                                asm_lsp = {
+                                        enable = true;
+                                        filetypes = [ "asm" "nasm" ];
+                                        cmd = [ "asm-lsp" ];
+                                        root_markers = [ ".asm-lsp.toml" ".git" ];
+                                };
                         };
                 };
                 treesitter = {
@@ -75,6 +82,8 @@ in {
                                 rust
                                 python
                                 markdown
+                                asm
+                                nasm
                         ];
                         highlight.enable = true;
                         fold = true;

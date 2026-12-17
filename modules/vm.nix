@@ -3,15 +3,15 @@
 {
 	
 	# Setting up libvirtd
-	virtualisation.libvirtd = {
-  		enable = true;
-  		qemu = {
-    			package = pkgs.qemu_kvm;
-    			runAsRoot = true;
-    			swtpm.enable = true;
-  		};
-	};
-	
+        virtualisation.libvirtd = {
+          enable = true;
+          qemu = {
+            package = pkgs.qemu_kvm;
+            runAsRoot = true;
+            swtpm.enable = true;
+          };
+        };
+
 	# Making USB transfer possible in VM
 	virtualisation.spiceUSBRedirection.enable = true;
 
